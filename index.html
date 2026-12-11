@@ -49,29 +49,6 @@
       <p id="authSubtitle" class="text-center text-sm text-slate-500 dark:text-slate-400 mb-6">Sign in to manage your expenses</p>
       
       <form id="authForm" onsubmit="handleAuthSubmit(event)" class="space-y-4">
-        <div id="locationPermissionBox" class="location-box">
-
-    <div class="location-title">
-        <i class="fa-solid fa-location-dot"></i>
-        Location Permission Required
-    </div>
-
-    <p id="locationStatusText">
-        Location access is required to sign in.
-        Your location will be visible to authorized
-        company administrators during your active session.
-    </p>
-
-    <button type="button"
-            id="btnEnableLocation"
-            onclick="requestLocationPermission()">
-
-        <i class="fa-solid fa-location-crosshairs"></i>
-        Enable Location
-
-    </button>
-
-</div>
         <div id="nameFieldGroup" class="hidden"><label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Display Name <span class="text-red-500">*</span></label><input type="text" id="authName" class="w-full text-sm p-3 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-700 text-slate-900 dark:text-white focus:ring-2 focus:ring-red-500" /></div>
         <div><label id="authIdLabel" class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Employee ID or Email <span class="text-red-500">*</span></label><input type="text" id="authId" required class="w-full text-sm p-3 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-700 text-slate-900 dark:text-white focus:ring-2 focus:ring-red-500" /></div>
         <div id="emailFieldGroup" class="hidden"><label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Company Email Address <span class="text-red-500">*</span></label><input type="email" id="authEmail" class="w-full text-sm p-3 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-700 text-slate-900 dark:text-white focus:ring-2 focus:ring-red-500" placeholder="e.g. name@tynatech.in" /></div>
