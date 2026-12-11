@@ -1,7 +1,7 @@
 // -------------------------------------------------------------
 // PASTE YOUR LATEST GOOGLE APPS SCRIPT URL HERE
 // -------------------------------------------------------------
-const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyZAGnvUPsW-vi0PGpw37wW_XSWh-U4bHN5amYKEZPtlnNiSPZDOS9aqEe4cLxUeSzpMg/exec";
+const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbw2qVK0qqjXT0TVO-Som8MXhMsWnHbS2qrbhxfmkwXRpUdzFVZ5zG4vgl_n4-JXiAaJPg/exec";
 
 let appState = { 
   currentUser: "", employeeId: "", email: "", password: "", userRole: "Employee", currentRole: "employee",
@@ -25,7 +25,7 @@ function toggleTheme() {
   const isDark = document.documentElement.classList.contains('dark');
   localStorage.setItem('theme', isDark ? 'dark' : 'light');
   updateThemeIcon();
-  if(!document.getElementById('viewDash').classList.contains('hidden')) renderDashboard(); // re-render charts for color update
+  if(!document.getElementById('viewDash').classList.contains('hidden')) renderDashboard();
 }
 
 function updateThemeIcon() {
@@ -251,8 +251,8 @@ function editExpense(expId) {
   document.getElementById('btnCancelEdit').classList.remove('hidden');
   document.getElementById('fieldDate').value = exp.date; document.getElementById('fieldAmount').value = exp.amountExpr || exp.amount; document.getElementById('fieldPaymentType').value = exp.paymentType; document.getElementById('fieldRemarkNotes').value = exp.remarks === "N/A" ? "" : exp.remarks;
   setExpenseType(exp.category);
-  if (exp.category === 'Travel') { document.getElementById('travelOrigin').value = exp.origin !== "N/A" ? exp.origin : ""; document.getElementById('travelDestination').value = exp.destination !== "N/A" ? exp.destination : ""; document.getElementById('travelPurpose').value = exp.purpose || exp.reason || ""; document.getElementById('travelTransportMode').value = exp.transportMode !== "N/A" ? exp.transportMode : "Cab"; } 
-  else if (exp.category === 'Food') { const standardReasons = ["Breakfast", "Lunch", "Dinner", "Snacks"]; if (standardReasons.includes(exp.reason)) { document.getElementById('foodReasonSelect').value = exp.reason; handleFoodReasonChange(exp.reason); } else { document.getElementById('foodReasonSelect').value = "Custom"; handleFoodReasonChange("Custom"); document.getElementById('foodCustomReason').value = exp.reason; } } 
+  if (exp.category === 'Travel') { document.getElementById('travelOrigin').value = exp.origin !== "N/A" ? exp.origin : ""; document.getElementById('travelDestination').value = exp.destination !== "N/A" ? exp.destination : ""; document.getElementById('travelPurpose').value = exp.purpose || exp.reason || ""; document.getElementById('travelTransportMode').value = exp.transportMode !== "N/A" ? exp.transportMode : "Rapido"; } 
+  else if (exp.category === 'Food') { const standardReasons = ["Breakfast", "Brunch", "Lunch", "Dinner", "Snacks"]; if (standardReasons.includes(exp.reason)) { document.getElementById('foodReasonSelect').value = exp.reason; handleFoodReasonChange(exp.reason); } else { document.getElementById('foodReasonSelect').value = "Custom"; handleFoodReasonChange("Custom"); document.getElementById('foodCustomReason').value = exp.reason; } } 
   else if (exp.category === 'Rent') { 
     let loc = exp.reason.split(" (")[0] || ""; document.getElementById('rentLocation').value = loc; 
     let bracketContent = exp.reason.match(/\(([^)]+)\)/);
@@ -353,7 +353,6 @@ function openFullPreview(type) {
   let data = type === 'fileBill' ? appState.billPreviewData : appState.payPreviewData;
   if (!data) return;
   
-  // If we have a cloud URL but no local image data, open in a new tab safely
   if (data.url && !data.b64 && data.url.includes('http')) {
     window.open(data.url, '_blank');
     return;
@@ -377,7 +376,7 @@ function openFullPreview(type) {
 
 function closeFullPreview() {
   document.getElementById("filePreviewModal").classList.add("hidden");
-  document.getElementById("fullPreviewPdf").src = ""; // Clear memory
+  document.getElementById("fullPreviewPdf").src = "";
 }
 
 function resetAttachmentUI() {
@@ -509,4 +508,12 @@ function exportToStyledExcel() {
   ws["!cols"] = [{ wch: 14 }, { wch: 18 }, { wch: 14 }, { wch: 14 }, { wch: 18 }, { wch: 14 }, { wch: 14 }, { wch: 18 }, { wch: 14 }, { wch: 4 }, { wch: 14 }, { wch: 18 }, { wch: 14 }, { wch: 18 }, { wch: 14 }, { wch: 14 }, { wch: 4 }, { wch: 14 }, { wch: 18 }, { wch: 14 }, { wch: 18 }, { wch: 14 }, { wch: 14 }, { wch: 4 }, { wch: 8 }, { wch: 22 }, { wch: 14 } ];
   ws["!merges"] = merges; ws["!ref"] = XLSX.utils.encode_range({ s: { r: 0, c: 0 }, e: { r: maxRow + 2, c: 26 } });
   XLSX.utils.book_append_sheet(wb, ws, "Expenses Report"); XLSX.writeFile(wb, `${(projName || "Expense_Report").replace(/[^a-zA-Z0-9_-]/g, "_")}.xlsx`);
+}
+
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('sw.js')
+      .then(reg => console.log('App ready for mobile install.'))
+      .catch(err => console.error('Service worker failed.', err));
+  });
 }
